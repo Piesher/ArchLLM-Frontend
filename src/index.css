@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 强制全局使用配置好的无衬线字体 */
+@layer base {
+  body {
+    @apply font-sans text-gray-800;
+  }
+}
+
+/* 锁定全局滚动，由内部main进行滚动，保证布局稳定 */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 隐藏主页的全屏滚动条，实现丝滑幻灯片过渡 */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  /* 增强大标题的粗体视觉感 */
+  .font-title-heavy {
+    font-family: "Alibaba PuHuiTi", "Microsoft YaHei", "Arial Black", sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.05em; /* 稍微收紧字距，更有力量感 */
+  }
+}
+
+/* 自定义常规滚动条样式 (适配浅色) */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.8); }
+
+/* 黑色底字，带细微金色流光文字动画特效 */
+.black-gold-flow-text {
+  /* 40% 和 60% 两端为纯黑色，只有 50% 的中间位置是一抹暗金色 */
+  background: linear-gradient(120deg, #111111 40%, #e09f5b 50%, #111111 60%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 6s linear infinite; /* 流光速度放慢 */
+}
+@keyframes flow {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 完美的 PDF 打印样式 */
+@media print {
+  @page { margin: 20mm; }
+  body, html, #app { 
+    height: auto !important; 
+    overflow: visible !important; 
+    background-color: white !important; 
+  }
+}
